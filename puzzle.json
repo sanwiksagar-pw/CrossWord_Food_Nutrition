@@ -1,7 +1,9 @@
 {
   "metadata": {
+    "id": "level_1",
     "title": "Nutrients in Food",
     "author": "Shivansh",
+    "difficulty": "medium",
     "size": {
       "rows": 12,
       "cols": 12
