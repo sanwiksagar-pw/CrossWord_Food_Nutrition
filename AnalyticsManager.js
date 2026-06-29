@@ -172,6 +172,17 @@ class AnalyticsManager {
         console.log('%c════════════════════════════════════════', 'color: #03dac6;');
 
         const payloadString = JSON.stringify(payload);
+        // Add canonical bestXp field with cross-session persistence
+        const _xpCur2 = (payload.levels || []).reduce((s, l) => s + (l.xp_earned || 0), 0);
+        const _gId2 = (payload.session && payload.session.game_name) || '';
+        payload.gameId = _gId2;
+        payload.xpEarnedTotal = _xpCur2;
+        payload.xpEarned = _xpCur2;
+        payload.xpTotal = _xpCur2;
+        const _bKey2 = 'bestXp_' + _gId2;
+        let _bPrev2 = 0; try { _bPrev2 = parseInt(localStorage.getItem(_bKey2) || '0', 10) || 0; } catch (_e) {}
+        payload.bestXp = Math.max(_xpCur2, _bPrev2);
+        if (_xpCur2 > _bPrev2) { try { localStorage.setItem(_bKey2, String(_xpCur2)); } catch (_e) {} }
         let deliveryChannel = 'None';
 
         // Try multiple delivery channels in order
